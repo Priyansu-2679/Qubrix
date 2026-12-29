@@ -486,7 +486,7 @@ function App() {
   }).sort((a, b) => b.monthly - a.monthly), [appliances, days, tariffRate]);
 
   async function askAI(prompt, extraContext = "") {
-    const response = await fetch("http://localhost:3001/api/chat", {
+    const response = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ language, message: `${extraContext}\n\nUser request: ${prompt}` })
